@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Manrope:wght@200..800&family=Outfit:wght@100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        .work-sans {
+            font-family: "Work Sans", sans-serif;
+
+        }
+
+        .bg-blue {
+            background-color: blue;
+        }
+    </style>
+
+
+    <title>assigment 4
+    </title>
+</head>
+
+<body class="bg-[#F8FAFC] ">
+
+
+    <section class="w-11/14 mx-auto    mt-[60px] ">
+        
+          <h1 id="" class="font-bold text-6xl">Job Application Tracker</h1>
+            
+        <div class="flex gap-5 mt-[30px] text-[#323B49] ">
+
+            <div class="w-[360px] border border-gray-200 rounded-lg p-[20px] ">
+                <h2 class="font-medium">Total</h2>
+                <h1 id="jobs-number" class="font-bold text-6xl  text-[#002C5C]">8</h1>
+            </div>
+
+            <div class="w-[360px] border  border-gray-200 rounded-lg p-[20px]">
+                <h2 class="font-medium">Interview</h2>
+                <h1 id="cnt-interview" class="text-green-500 font-bold text-6xl">0</h1>
+            </div>
+
+            <div class="w-[360px] border  border-gray-200 rounded-lg p-[20px]">
+                <h2 class="font-medium">Rejected</h2>
+                <h1 id="rejected-cnt" class="text-red-400 font-bold text-6xl">0</h1>
+            </div>
+        </div>
+
+    </section>
+    <br>
+    <br>
+    <hr class=" mx-auto w-11/14">
+
+    <!-- buttton  -->
+
+    <section class="w-11/14 mx-auto  mt-[60px] sticky top-0  bg-white ">
+        <div class="flex justify-between text-center">
+            <h1 id="available" class="font-bold text-[30px] text-[#002C5C]">Available Jobs</h1>
+            <h1  id="numbers-Of-Items" class="font-bold text-2xl">8</h1>
+        </div>
+
+        <div class="flex gap-4 mt-[30px] text-[#323B49]">
+            <button id="btn-all" class="btn font-semibold w-25"> all</button>
+            <button id="interview" class="btn font-semibold w-25">Interview</button>
+            <button id="rejected" class="btn font-semibold w-25">Rejected</button>
+        </div>
+    </section>
+
+    <!-- jobs  -->
+    <section id="jobs" class="w-11/14 mx-auto  mt-[60px] mb-[30px] space-y-20 hidden">
+        
+        <div id="job-1">
+            <div id="div-1" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">Mobile First Corp</h1>
+                        <p class="">React Native Developer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-1')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+
+                </div>
+
+                <p class="mt-5 mb-5">Remote • Full-time •$130,000 - $175,000</p>
+                <div>
+                    <button id="not-applied-btn1" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Build cross-platform mobile applications using React Native. Work on products used
+                        by
+                        millions of users worldwide.</p>
+                </div>
+
+                <div class="flex gap-3 ">
+                    <button id="click-interview1" onclick="addJobsOnInterview('job-1','not-applied-btn1','rejected-1')"
+                        class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+
+                    <button
+                      id="rejected-1" onclick="rejectedJobFromList('job-1','not-applied-btn1','click-interview1')"   class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="job-2">
+            <div id="div-2" class="text-[#323B49] space-y-4 text-lg">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-[#002C5C] font-bold text-2xl mb-3">WebFlow Agency</h1>
+                    <p class="">Web Designer & Developer</p>
+                </div>
+                <button id="delete" onclick="delet('div-2')" class="btn"><i
+                        class="fa-regular fa-trash-can"></i></button>
+
+            </div>
+
+            <p class="mt-5 mb-5">Los Angeles, CA
+                •
+                Part-time
+                •
+                $80,000 - $120,000</p>
+            <div>
+                <button id="not-applied-btn2" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                <p class="mt-4">Create stunning web experiences for high-profile clients. Must have portfolio and
+                    experience with modern web design trends.</p>
+            </div>
+
+            <div class="flex gap-3 ">
+                <button id="click-interview2" onclick="addJobsOnInterview('job-2','not-applied-btn2','rejected-2')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                    INTERVIEW</button>
+                <button id="rejected-2" onclick="rejectedJobFromList('job-2','not-applied-btn2','click-interview2')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+            </div>
+
+        </div>
+        </div>
+        
+        <div id="job-3">
+            <div id="div-3" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">DataViz Solutions</h1>
+                        <p class="">Data Visualization Specialist</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-3')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">Boston, MA
+                    •
+                    Full-time
+                    •
+                    $125,000 - $165,000</p>
+                <div>
+                    <button id="not-applied-btn3" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Transform complex data into compelling visualizations. Required skills: D3.js, React,
+                        and strong analytical thinking.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview3" onclick="addJobsOnInterview('job-3','not-applied-btn3','rejected-3')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-3" onclick="rejectedJobFromList('job-3','not-applied-btn3','click-interview3')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+            </div>
+            
+        </div>
+
+        <div id="job-4">
+
+            <div id="div-4" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">CloudFirst Inc</h1>
+                        <p class="">Backend Developer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-4')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">Seattle, WA
+                    •
+                    Full-time
+                    •
+                    $140,000 - $190,000</p>
+                <div>
+                    <button id="not-applied-btn4" onclick="addJobsOnInterview('job-4')" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Design and maintain scalable backend systems using Python and AWS. Work with modern
+                        DevOps practices and cloud infrastructure.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview4"  onclick="addJobsOnInterview('job-3','not-applied-btn4','rejected-4')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-4" onclick="rejectedJobFromList('job-4','not-applied-btn4','click-interview4')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+    
+    
+    
+    
+    
+            </div>
+        </div>
+
+        <div id="job-5">
+            <div id="div-5" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">Innovation Labs</h1>
+                        <p class="">UI/UX Engineer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-5')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">Austin, TX
+                    •
+                    Full-time
+                    •
+                    $110,000 - $150,000</p>
+                <div>
+                    <button id="not-applied-btn5" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Create beautiful and functional user interfaces for our suite of products. Strong design
+                        skills and frontend development expertise required.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview5"  onclick="addJobsOnInterview('job-5','not-applied-btn5','rejected-5')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-5" onclick="rejectedJobFromList('job-5','not-applied-btn5','click-interview5')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+    
+    
+    
+    
+    
+            </div>
+
+        </div>
+
+        <div id="job-6">
+
+            <div id="div-6" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">MegaCorp Solutions</h1>
+                        <p class="">JavaScript Developer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-6')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">New York, NY
+                    •
+                    Full-time
+                    •
+                    $130,000 - $170,00</p>
+                <div>
+                    <button id="not-applied-btn6" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Build enterprise applications with JavaScript and modern frameworks. We offer
+                        competitive compensation, health insurance, and professional development opportunities.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview6" onclick="addJobsOnInterview('job-6','not-applied-btn6','rejected-6')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-6" onclick="rejectedJobFromList('job-6','not-applied-btn6','click-interview6')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+    
+    
+    
+    
+    
+            </div>
+        </div>
+
+        <div id="job-7">
+
+            <div id="div-7" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">StartupXYZ</h1>
+                        <p class="">Full Stack Engineer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-7')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">Remote
+                    •
+                    Full-time
+                    •
+                    $120,000 - $160,000</p>
+                <div>
+                    <button id="not-applied-btn7" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">Join our fast-growing startup and work on our core platform. Experience with Node.js and
+                        React required. Great benefits and equity package included.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview7" onclick="addJobsOnInterview('job-7','not-applied-btn7','rejected-7')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-7" onclick="rejectedJobFromList('job-7','not-applied-btn7','click-interview7')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+    
+    
+    
+    
+    
+            </div>
+        </div>
+
+        <div id="job-8">
+
+            <div id="div-8" class="text-[#323B49] space-y-4 text-lg">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-[#002C5C] font-bold text-2xl mb-3">TechCorp Industries</h1>
+                        <p class="">Senior Frontend Developer</p>
+                    </div>
+                    <button id="delete" onclick="delet('div-8')" class="btn"><i
+                            class="fa-regular fa-trash-can"></i></button>
+    
+                </div>
+    
+                <p class="mt-5 mb-5">San Francisco, CA
+                    •
+                    Full-time
+                    •
+                    $130,000 - $175,000</p>
+                <div>
+                    <button id="not-applied-btn8" class="btn bg-green-200 text-[#002C5C] font-bold"> NOT APPLIED</button>
+                    <p class="mt-4">We are looking for an experienced Frontend Developer to build scalable web applications
+                        using React and TypeScript. You will work with a talented team on cutting-edge projects.
+                    </p>
+                </div>
+    
+                <div class="flex gap-3 ">
+                    <button id="click-interview8" onclick="addJobsOnInterview('job-8','not-applied-btn8','rejected-8')" class="btn text-green-500 font-semibold  border-2 border-green-500 p-2 rounded-lg">
+                        INTERVIEW</button>
+                    <button id="rejected-8" onclick="rejectedJobFromList('job-8','not-applied-btn8','click-interview8')" class="btn text-red-500 font-semibold  border-2 border-red-500 p-2 rounded-lg">REJECTED</button>
+                </div>
+    
+    
+    
+    
+    
+    
+            </div>
+        </div>
+
+
+
+    </section>
+
+
+
+    <!-- interview  -->
+
+
+
+    <section id="interview-div" class="w-11/14 mx-auto  mt-[60px] mb-[60px] space-y-[60px] hidden">
+        <div id="interview-inner-div" class="text-center space-y-8">
+            <i class="fa-regular fa-file-lines text-8xl text-blue-300"></i>
+            <div class="space-y-4">
+                <h1 class="text-[#002C5C] text-5xl font-semibold">No Job Available</h1>
+                <p class="text-[#323B49]">Check back soon for new job opportunities</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="rejected-div" class="w-11/14 mx-auto  mt-[60px] mb-[60px] space-y-[60px] hidden">
+       <div id="rejected-inner-div" class="text-center space-y-8">
+            <i class="fa-regular fa-file-lines text-8xl text-blue-300"></i>
+            <div class="space-y-4">
+                <h1 class="text-[#002C5C] text-5xl font-semibold">No Rejected Job</h1>
+                <p class="text-[#323B49]">Check back soon for new job opportunities</p>
+            </div>
+
+        </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+    <script src="/machine.js"></script>
+    <script src="all-jobs.js"></script>
+    <script src="interview.js"></script>
+    <script src="rejected.js"></script>
+</body>
+
+</html>
